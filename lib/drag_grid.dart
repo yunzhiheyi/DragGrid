@@ -256,8 +256,8 @@ class _DragGridState<T> extends State<DragGrid<T>>
           ),
           dragAnchorStrategy: (draggable, context, position) {
             return Offset(
-              itemSize.width / 2 + 16.0,
-              itemSize.height / 2 + 16.0,
+              itemSize.width / 2,
+              itemSize.height / 2,
             );
           },
           onDragStarted: () {
@@ -352,8 +352,8 @@ class _DragGridState<T> extends State<DragGrid<T>>
 
             final isOutbounded = isOutbounding(
               // offset + dragAnchorStrategy
-              dx: details.offset.dx + (itemSize.width / 2 + 16.0),
-              dy: details.offset.dy + (itemSize.height / 2 + 16.0),
+              dx: details.offset.dx + (itemSize.width / 2),
+              dy: details.offset.dy + (itemSize.height / 2),
               offset: offset,
               scroll: scroll,
               itemSize: itemSize,
