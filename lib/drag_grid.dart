@@ -254,12 +254,7 @@ class _DragGridState<T> extends State<DragGrid<T>>
               return target;
             },
           ),
-          dragAnchorStrategy: (draggable, context, position) {
-            return Offset(
-              itemSize.width / 2,
-              itemSize.height / 2,
-            );
-          },
+          dragAnchorStrategy: childDragAnchorStrategy,
           onDragStarted: () {
             // fix the bug: offset is not accurate when using in Get.bottomSheet (other animation is playing)
             callOnceFrameCallback();
@@ -351,7 +346,7 @@ class _DragGridState<T> extends State<DragGrid<T>>
             onDragEnd?.call(details);
 
             final isOutbounded = isOutbounding(
-              // offset + dragAnchorStrategy
+              // offset + childDragAnchorStrategy
               dx: details.offset.dx + (itemSize.width / 2),
               dy: details.offset.dy + (itemSize.height / 2),
               offset: offset,
