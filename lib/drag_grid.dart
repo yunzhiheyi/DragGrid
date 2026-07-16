@@ -218,8 +218,10 @@ class _DragGridState<T> extends State<DragGrid<T>>
         }
 
         final draggable = SizedBox(
-          width: itemSize.width,
-          height: itemSize.height,
+          // 即时拖拽可能发生在首轮尺寸缓存写入前；此时让子项使用自身尺寸，
+          // 不把 Size.infinite 传进 Overlay feedback。
+          width: itemSize.width.isFinite ? itemSize.width : null,
+          height: itemSize.height.isFinite ? itemSize.height : null,
           child: itemBuilder(context, renderItems[index], index),
         );
 
