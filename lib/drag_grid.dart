@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:drag_grid/drag_grid_helper.dart';
 import 'package:drag_grid/drag_grid_controller.dart';
 
@@ -225,6 +226,7 @@ class _DragGridState<T> extends State<DragGrid<T>>
         return LongPressDraggable(
           data: index,
           feedback: draggable,
+          delay: widget.dragDelay,
           child: DragTarget<int>(
             builder: (context, candidates, rejects) {
               Animation<Offset>? slideAnimation;
@@ -430,6 +432,7 @@ class DragGrid<T> extends StatefulWidget {
     this.padding = EdgeInsets.zero,
     this.animation = true,
     this.duration = const Duration(milliseconds: 500),
+    this.dragDelay = kLongPressTimeout,
     this.shrinkWrap = true,
     this.crossCount,
     this.onDragEnd,
@@ -487,6 +490,10 @@ class DragGrid<T> extends StatefulWidget {
 
   /// GridView sideAnimation duration
   final Duration duration;
+
+  /// 长按拖拽的识别延迟。传入 [Duration.zero] 时在轻微移动后立即开始拖拽，
+  /// 仍保留点击子项的正常行为。
+  final Duration dragDelay;
 
   /// GridView cross count (default: get from sliverGridDelegate)
   final int? crossCount;
